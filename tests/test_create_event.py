@@ -10,7 +10,7 @@ from selenium.webdriver.common.keys import Keys
 from selenium.webdriver.support.ui import WebDriverWait
 from selenium.webdriver.support import expected_conditions as EC
 from webdriver_manager.chrome import ChromeDriverManager
-
+from utils.screenshot_helper import take_screenshot
 from utils.login_helper import perform_login
 
 
@@ -83,7 +83,7 @@ def test_create_event():
         assert len(event_found) > 0, "❌ Event not created!"
 
         print("\n✅ Event created successfully!")
-        driver.save_screenshot("event_created.png")
+        take_screenshot(driver, "event_created")
 
     finally:
         driver.quit()

@@ -13,13 +13,12 @@ def perform_login(driver):
 
     wait = WebDriverWait(driver, 20)
 
-    # 1️⃣ Click homepage "Login" button
+ 
     login_button = wait.until(
         EC.element_to_be_clickable((By.XPATH, "//button[text()='Login']"))
     )
     login_button.click()
 
-    # 2️⃣ Wait for login form email field
     email_field = wait.until(
         EC.visibility_of_element_located((By.ID, "email"))
     )
@@ -27,15 +26,15 @@ def perform_login(driver):
 
     driver.find_element(By.ID, "password").send_keys(PASSWORD)
 
-    # 3️⃣ Click "Sign in" button
+
     sign_in_btn = wait.until(
         EC.element_to_be_clickable((By.XPATH, "//button[.='Sign in']"))
     )
     sign_in_btn.click()
 
-    # 4️⃣ Wait for redirect to dashboard
+    
     wait.until(
         EC.url_contains("dashboard")
     )
 
-    time.sleep(2)
+    time.sleep(4)
